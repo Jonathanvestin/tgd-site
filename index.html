@@ -205,7 +205,45 @@
   </div>
   <figure class="hero-visual"><img src="/assets/images/tgd-home-premium.webp" srcset="/assets/images/tgd-home-premium-640.webp 640w, /assets/images/tgd-home-premium.webp 1200w" sizes="(max-width:650px) 90vw, 43vw" alt="Véhicule photographié sur le terrain avec la signature The Gentleman Driver" width="1200" height="896" fetchpriority="high"><figcaption><strong>Depuis 2021</strong><span>Livraisons et restitutions au départ de l’Île-de-France et partout en France.</span></figcaption></figure>
  </div></section>
- <section class="quote-band" id="devis-rapide" aria-labelledby="titre-devis"><div class="wrap"><div class="quote-heading"><h2 id="titre-devis">Quel trajet préparez-vous ?</h2><p>Deux villes et un contact : nous étudions votre demande. Devis gratuit, sans engagement.</p></div><form class="tgd-form hero-quote" id="form-hero" action="https://formspree.io/f/xwpbaozv" method="POST" novalidate>
+ <section class="section wrap" id="simulation">
+<p class="eyebrow">Prototype · prix fictifs · aucun engagement</p>
+<h2>Estimez votre <em>livraison</em></h2>
+<p>Essai au départ de Paris. Les autres trajets restent accessibles sur devis.</p>
+<style>#simulation label{display:grid;gap:6px;margin:12px 0}#simulation select,#simulation input{min-width:0;width:100%;padding:12px;background:#191c1e;color:white;border:1px solid #85704b;font:inherit}#simulation output{display:block;color:#dbbb80;font-size:1.35rem;margin:20px 0}</style>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:0 20px">
+<label>Destination<select id="simcity"><option value="">Choisir une ville</option><option>Lille</option><option>Lyon</option><option>Nice</option><option>Autre trajet</option></select></label>
+<label>Véhicule<input id="simmodel" placeholder="Marque et modèle" maxlength="80"></label>
+<label>Motorisation<select id="simenergy"><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option></select></label>
+<label>Prestation<select id="simservice"><option>Convoyage seul</option><option>Livraison avec mise en main</option><option>Livraison et restitution</option><option>Transport sur plateau</option><option>Chauffeur</option></select></label>
+<label>Date souhaitée<input type="date" id="simdate"></label></div>
+<output aria-live="polite" id="simprice">Choisissez une destination.</output>
+<p id="simdetail"></p>
+<a class="button" href="#devis-rapide" id="simnext">Préparer ma demande</a>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+function budget(city,energy,service){
+const demo={Lille:270,Lyon:450,Nice:850};
+if(!Object.hasOwn(demo,city)||service>1)return 'Étude personnalisée sur devis';
+const low=demo[city]+[0,40,20][energy]+service*50;
+return low+' à '+(low+50)+' € HT · '+(low*1.2).toFixed(0)+' à '+((low+50)*1.2).toFixed(0)+' € TTC';
+}
+const city=el('simcity'),energy=el('simenergy'),service=el('simservice');
+function refresh(){
+el('simprice').textContent=city.value?budget(city.value,energy.selectedIndex,service.selectedIndex):'Choisissez une destination.';
+el('simdetail').textContent=(service.selectedIndex===1?'Mise en main avec réglages, connexion du téléphone et conseils de trajet. ':'')+'Péages, carburant et recharges en supplément au réel. Date et disponibilité à confirmer.';
+}
+el('simulation').addEventListener('input',refresh);
+refresh();
+el('simnext').onclick=()=>{
+el('hp_depart').value=city.selectedIndex===4?'':'Paris';
+el('hp_destination').value=city.selectedIndex===4?'':city.value;
+el('hp_depart').focus();
+};
+})();
+</script>
+<section class="quote-band" id="devis-rapide" aria-labelledby="titre-devis"><div class="wrap"><div class="quote-heading"><h2 id="titre-devis">Quel trajet préparez-vous ?</h2><p>Deux villes et un contact : nous étudions votre demande. Devis gratuit, sans engagement.</p></div><form class="tgd-form hero-quote" id="form-hero" action="https://formspree.io/f/xwpbaozv" method="POST" novalidate>
         <input type="hidden" name="_subject" value="TGD — Demande mini-formulaire homepage">
         <input type="hidden" name="source_formulaire" value="mini_homepage">
         
