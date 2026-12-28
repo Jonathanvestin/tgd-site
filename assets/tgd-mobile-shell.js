@@ -49,7 +49,7 @@ installPageAnalytics();
     contactBar.className = 'tgd-contact-mobile';
     contactBar.setAttribute('aria-label', 'Contact rapide');
     var path = location.pathname.replace(/\/+$/, '') || '/';
-    var quoteHref = path === '/contact' || path === '/contact.html' ? '#form-contact' :
+    var quoteHref = path === '/' ? '#devis-rapide' : path === '/contact' || path === '/contact.html' ? '#form-contact' :
       path === '/soumettre-une-mission' ? '#form-mission' :
       path === '/chauffeur' ? '/contact?service=chauffeur-vehicule-client' : '/contact';
     var proServices = {'/mise-en-main':'mise-en-main','/convoyage-electrique':'convoyage-electrique','/tgd-digital':'mission-documentee','/solutions-professionnelles':'solutions-professionnelles','/convoyage-concession':'convoyage-concession','/tgd-fleet':'gestion-flotte'};
@@ -75,7 +75,7 @@ installPageAnalytics();
       '<div class="tgd-site-submenu"><a href="/tgd-fleet">TGD Fleet</a><a href="/tgd-automotive">TGD Automotive</a><a href="/tgd-digital">TGD Digital</a><a href="/convoyage-concession">Concessions</a></div></li>' +
       '<li><a href="/chauffeur">Chauffeur</a></li><li><a href="/particuliers">Particuliers</a></li>' +
       '<li><a href="/a-propos">À propos</a></li>' +
-      '<li><a class="tgd-site-cta" href="/soumettre-une-mission">Soumettre une mission</a></li>';
+      '<li><a class="tgd-site-cta" href="' + quoteHref + '">Demander un devis</a></li>';
     nav.querySelectorAll('.nav-cta, .navcta, .b2b-navcta').forEach(function (oldCta) {
       if (!links.contains(oldCta)) oldCta.remove();
     });
@@ -105,7 +105,7 @@ installPageAnalytics();
       '<a href="/solutions-professionnelles">Solutions Pro</a>' +
       '<div class="tgd-menu-sub"><a href="/tgd-fleet">Fleet</a><a href="/tgd-automotive">Automotive</a><a href="/tgd-digital">Digital</a></div>' +
       '<a href="/chauffeur">Chauffeur</a><a href="/particuliers">Particuliers</a>' +
-      '<a href="/a-propos">À propos</a><a class="tgd-menu-cta" href="/soumettre-une-mission">Soumettre une mission</a>';
+      '<a href="/a-propos">À propos</a><a class="tgd-menu-cta" href="' + quoteHref + '">Demander un devis</a>';
 
     function setOpen(open) {
       menu.classList.toggle('open', open);
