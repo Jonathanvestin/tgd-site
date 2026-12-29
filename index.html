@@ -273,6 +273,7 @@
     if(field.type === 'tel') { var digits = value.replace(/\D/g, ''); return digits.length >= 10 && digits.length <= 15; }
     if(field.name === 'telephone_ou_email') {
       if(value.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!/^\+?[0-9\s().\u2010-\u2013-]+$/.test(value)) return false;
       var contactDigits = value.replace(/\D/g, '');
       return contactDigits.length >= 10 && contactDigits.length <= 15;
     }
@@ -287,10 +288,12 @@
       var valid = true;
       var firstError = null;
       form.querySelectorAll('[required]').forEach(function(field){
+        field.removeAttribute('aria-invalid');
         field.classList.remove('error');
         field.style.borderColor = '';
         if(!isValidLeadField(field)){
           field.style.borderColor = 'rgba(192,80,77,0.6)';
+          field.setAttribute('aria-invalid','true');
           field.classList.add('error');
           valid = false;
           if(!firstError) firstError = field;
@@ -303,7 +306,7 @@
         if(err){ 
           err.classList.add('show');
           var p = err.querySelector('p');
-          if(p) p.textContent = 'Merci de renseigner les champs obligatoires et de vérifier vos coordonnées.';
+          if(p) p.textContent = firstError && firstError.name === 'telephone_ou_email' ? 'Indiquez un téléphone avec indicatif si nécessaire, ou une adresse e-mail valide.' : 'Indiquez la ville ou l’adresse de départ et celle d’arrivée.';
         }
         return;
       }
