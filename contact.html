@@ -332,6 +332,8 @@ footer.footer-mini a.footer-logo img{height:32px!important;width:auto!important;
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Chauffeur avec mon vehicule">Chauffeur avec<br>Mon V&#233;hicule</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Solutions entreprises">Solutions<br>Entreprises</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Convoyage Europe">Convoyage<br>Europe</button>
+          <button type="button" class="type-btn" onclick="selectType(this)" data-value="Transport sur plateau">Transport<br>sur plateau</button>
+          <button type="button" class="type-btn" onclick="selectType(this)" data-value="Livraison concession">Livraison<br>concession</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Autre / Sur mesure">Autre /<br>Sur mesure</button>
         </div>
         <input type="hidden" name="type_mission" id="type_mission_hidden" required>
@@ -853,6 +855,9 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
   document.addEventListener('DOMContentLoaded', function() {
     var params = new URLSearchParams(window.location.search);
     var serviceOptions = {
+      'besoin-concession-recurrent': { value: 'Solutions entreprises', title: 'Organisons vos livraisons récurrentes' },
+      'convoyage-concession': { value: 'Livraison concession', title: 'Organisons la livraison à votre client' },
+      'transport-plateau': { value: 'Transport sur plateau', title: 'Préparons votre transport sur plateau' },
       'convoyage': { value: 'Convoyage automobile', title: 'Préparons votre transfert de véhicule' },
       'mise-en-main': { value: 'Mise en main & Livraison', title: 'Organisons votre livraison avec mise en main' },
       'solutions-entreprises': { value: 'Solutions entreprises', title: 'Parlons de vos besoins récurrents' },
