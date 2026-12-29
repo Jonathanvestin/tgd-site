@@ -435,7 +435,7 @@ footer.footer-mini a.footer-logo img{height:32px!important;width:auto!important;
                 <option>Vacances / long trajet</option>
                 <option>D&#233;placement professionnel</option>
                 <option>&#201;v&#233;nement / soir&#233;e</option>
-                <option>Permis temporairement suspendu</option>
+                <option>Besoin ponctuel ou régulier</option>
                 <option>Fatigue / conduite de nuit</option>
                 <option>Je pr&#233;f&#232;re ne pas conduire</option>
                 <option>Autre</option>
@@ -855,6 +855,8 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
   document.addEventListener('DOMContentLoaded', function() {
     var params = new URLSearchParams(window.location.search);
     var serviceOptions = {
+      'chauffeur-longue-distance': { value: 'Chauffeur avec mon vehicule', title: 'Préparons votre trajet longue distance' },
+      'chauffeur-professionnel': { value: 'Chauffeur avec mon vehicule', title: 'Organisons vos déplacements professionnels' },
       'besoin-concession-recurrent': { value: 'Solutions entreprises', title: 'Organisons vos livraisons récurrentes' },
       'convoyage-concession': { value: 'Livraison concession', title: 'Organisons la livraison à votre client' },
       'transport-plateau': { value: 'Transport sur plateau', title: 'Préparons votre transport sur plateau' },
@@ -867,6 +869,16 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
     if (serviceOption) {
       var serviceBtn = document.querySelector('.type-btn[data-value="' + serviceOption.value + '"]');
       if (serviceBtn) selectType(serviceBtn);
+      if (params.get('service') === 'chauffeur-professionnel') {
+        document.getElementById('chauffeur_besoin').value = 'Déplacement professionnel';
+      }
+      var destinations = new Map([['paris-nice','Nice'],['paris-lyon','Lyon'],['paris-bordeaux','Bordeaux']]);
+      var city = destinations.get(params.get('trajet'));
+      if (city && params.get('service') === 'chauffeur-longue-distance') {
+        var dep = document.getElementById('adresse_depart'), dest = document.getElementById('adresse_destination');
+        if (!dep.value && !dest.value) { dep.value = 'Paris'; dest.value = city; }
+        serviceOption.title = 'Votre trajet Paris – ' + city + ' avec chauffeur';
+      }
       var intro = document.querySelector('.form-intro-title');
       if (intro) intro.textContent = serviceOption.title;
     }

@@ -52,6 +52,12 @@ installPageAnalytics();
     var quoteHref = path === '/' ? '#devis-rapide' : path === '/contact' || path === '/contact.html' ? '#form-contact' :
       path === '/soumettre-une-mission' ? '#form-mission' :
       path === '/chauffeur' ? '/contact?service=chauffeur-vehicule-client' : '/contact';
+    if (path.indexOf('/chauffeur-') === 0) {
+      var serviceLink = document.querySelector('main .hero-v2 a[data-cta="quote"]');
+      if (serviceLink && serviceLink.getAttribute('href').startsWith('/contact?service=chauffeur-')) {
+        quoteHref = serviceLink.getAttribute('href');
+      }
+    }
     var proServices = {'/mise-en-main':'mise-en-main','/convoyage-electrique':'convoyage-electrique','/tgd-digital':'mission-documentee','/solutions-professionnelles':'solutions-professionnelles','/convoyage-concession':'convoyage-concession','/tgd-fleet':'gestion-flotte'};
     if (proServices[path]) quoteHref = '/contact?service=' + proServices[path];
     contactBar.innerHTML = '<a href="tel:+33763695257" data-cta="phone">Appeler</a>' +
