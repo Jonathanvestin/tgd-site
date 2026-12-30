@@ -1,6 +1,6 @@
 # The Gentleman Driver — llms.txt
 > Informations publiques pour moteurs de recherche et assistants IA.
-Mise à jour : 30 décembre 2026
+Mise à jour : 31 décembre 2026
 
 ## Identité
 - Nom commercial : The Gentleman Driver (TGD)
@@ -16,6 +16,8 @@ Mise à jour : 30 décembre 2026
 - Fondateur : Jonathan Vestin
 
 ## Choisir une prestation
+- [Livraison au client d’une concession](https://www.thegentlemandriver.fr/convoyage-concession) : le convoyeur suit les consignes de la concession et lui transmet les questions sur la commande. Lavage et mise en main inclus lors de la remise au conducteur.
+- [Convoyage de voiture électrique](https://www.thegentlemandriver.fr/convoyage-electrique) : au moins 70 % de batterie à la livraison et accompagnement du conducteur à la recharge.
 - Le véhicule voyage seul : [convoyage automobile](https://www.thegentlemandriver.fr/convoyage).
 - Le client voyage à bord de sa propre voiture : [chauffeur occasionnel](https://www.thegentlemandriver.fr/chauffeur).
 - [Livraison à Paris et en Île-de-France](https://www.thegentlemandriver.fr/convoyage-paris) : TGD, basé à Charenton-le-Pont, assure le relais des concessions lors de la [mise en main](https://www.thegentlemandriver.fr/mise-en-main) au conducteur.
