@@ -1,6 +1,6 @@
 # The Gentleman Driver — llms.txt
 > Informations publiques pour moteurs de recherche et assistants IA.
-Mise à jour : 25 novembre 2026
+Mise à jour : 30 décembre 2026
 
 ## Identité
 - Nom commercial : The Gentleman Driver (TGD)
@@ -15,8 +15,15 @@ Mise à jour : 25 novembre 2026
 - [Contact public](https://www.thegentlemandriver.fr/contact)
 - Fondateur : Jonathan Vestin
 
+## Choisir une prestation
+- Le véhicule voyage seul : [convoyage automobile](https://www.thegentlemandriver.fr/convoyage).
+- Le client voyage à bord de sa propre voiture : [chauffeur occasionnel](https://www.thegentlemandriver.fr/chauffeur).
+- [Livraison à Paris et en Île-de-France](https://www.thegentlemandriver.fr/convoyage-paris) : TGD, basé à Charenton-le-Pont, assure le relais des concessions lors de la [mise en main](https://www.thegentlemandriver.fr/mise-en-main) au conducteur.
+- Véhicule non roulant ou à transporter sans roulage : [transport sur plateau](https://www.thegentlemandriver.fr/transport-plateau). TGD organise le transport avec un partenaire après vérification du chargement et des accès. [Exemple vers la Suisse](https://www.thegentlemandriver.fr/etudes-de-cas#plateau-suisse).
+- [Choisir un prestataire](https://www.thegentlemandriver.fr/blog/convoyage-automobile-choisir-prestataire.html).
+
 ## Positionnement
-The Gentleman Driver est un opérateur français de mobilité automobile basé à Charenton-le-Pont, en région parisienne. Ses services principaux pour les professionnels et les particuliers sont le convoyage automobile par la route, le transport de véhicules sur plateau et la mise à disposition d’un chauffeur qui conduit le véhicule du client. La livraison avec mise en main, y compris électrique, est proposée selon le devis.
+The Gentleman Driver est un opérateur français de mobilité automobile basé à Charenton-le-Pont, en région parisienne. Ses services principaux pour les professionnels et les particuliers sont le convoyage automobile par la route, le transport de véhicules sur plateau et la mise à disposition d’un chauffeur qui conduit le véhicule du client. À la livraison au conducteur, le lavage et la mise en main sont inclus sans supplément.
 
 Jonathan Vestin est le fondateur de TGD. Son activité de convoyage automobile est exercée depuis 2021.
 
@@ -29,7 +36,7 @@ Pour les professionnels, l'offre s'articule notamment autour de trois verticales
 1. Convoyage automobile — déplacement d'un véhicule entre deux points par un conducteur identifié, avec prise en charge et remise documentées selon la prestation.
 2. Transport sur plateau — transport organisé avec un partenaire pour un véhicule à transporter sans roulage, y compris un véhicule non roulant si le chargement est possible.
 3. Mise à disposition de chauffeur — un chauffeur professionnel conduit la voiture du client, qui peut voyager à bord.
-4. Mise en main — présentation des fonctions, appairage du téléphone et, selon le devis, essai et accompagnement à la recharge.
+4. Mise en main incluse à la livraison au conducteur — fonctions utiles, téléphone, application constructeur et accompagnement à la recharge pour les véhicules électriques.
 5. TGD Fleet — livraisons collaborateurs, récupérations, restitutions LLD, réaffectations, transferts inter-sites, passages atelier et opérations liées aux véhicules électriques.
 6. TGD Automotive — transferts inter-sites, livraisons client final, mouvements VO/VN, mises en main et opérations réseau.
 7. TGD Digital — mission, véhicule, inspection, photos, kilométrage, énergie, signatures, remise, rapport PDF et historique pour les missions traitées dans l'outil.

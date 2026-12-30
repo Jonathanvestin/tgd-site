@@ -31,6 +31,14 @@
     "name": "The Gentleman Driver",
     "telephone": "+33763695257",
     "email": "contact@thegentlemandriver.fr",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4 rue Jean Pigeon",
+      "addressLocality": "Charenton-le-Pont",
+      "postalCode": "94220",
+      "addressRegion": "Île-de-France",
+      "addressCountry": "FR"
+    },
     "openingHours": "Mo-Su 07:00-22:00"
   }
 }
@@ -332,6 +340,8 @@ footer.footer-mini a.footer-logo img{height:32px!important;width:auto!important;
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Chauffeur avec mon vehicule">Chauffeur avec<br>Mon V&#233;hicule</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Solutions entreprises">Solutions<br>Entreprises</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Convoyage Europe">Convoyage<br>Europe</button>
+          <button type="button" class="type-btn" onclick="selectType(this)" data-value="Transport sur plateau">Transport<br>sur plateau</button>
+          <button type="button" class="type-btn" onclick="selectType(this)" data-value="Livraison concession">Livraison<br>concession</button>
           <button type="button" class="type-btn" onclick="selectType(this)" data-value="Autre / Sur mesure">Autre /<br>Sur mesure</button>
         </div>
         <input type="hidden" name="type_mission" id="type_mission_hidden" required>
@@ -404,6 +414,13 @@ footer.footer-mini a.footer-logo img{height:32px!important;width:auto!important;
           <input type="text" class="f-input" name="marque_modele" id="marque_modele" placeholder="Ex&#160;: SUV, berline, citadine&#8230;" aria-label="Marque et modele">
         </div>
         <div id="chauffeur-fields" style="display:none">
+          <div class="f-group">
+            <label class="f-label" for="chauffeur_rythme">Fréquence de la prestation</label>
+            <select class="f-select" id="chauffeur_rythme" name="chauffeur_rythme" disabled>
+              <option value="">À préciser</option><option>Ponctuelle</option>
+              <option>À la semaine</option><option>Au mois</option>
+            </select>
+          </div>
           <div class="f-row">
             <div class="f-group">
               <label class="f-label" for="chauffeur_duree">Dur&#233;e / amplitude souhait&#233;e</label>
@@ -433,7 +450,7 @@ footer.footer-mini a.footer-logo img{height:32px!important;width:auto!important;
                 <option>Vacances / long trajet</option>
                 <option>D&#233;placement professionnel</option>
                 <option>&#201;v&#233;nement / soir&#233;e</option>
-                <option>Permis temporairement suspendu</option>
+                <option>Besoin ponctuel ou régulier</option>
                 <option>Fatigue / conduite de nuit</option>
                 <option>Je pr&#233;f&#232;re ne pas conduire</option>
                 <option>Autre</option>
@@ -711,6 +728,8 @@ function selectType(btn) {
   document.querySelectorAll('.type-btn').forEach(function(button) { button.setAttribute('aria-pressed', button === btn ? 'true' : 'false'); });
   var chauffeurFields = document.getElementById('chauffeur-fields');
   if (chauffeurFields) chauffeurFields.style.display = value === 'Chauffeur avec mon vehicule' ? 'block' : 'none';
+  var rythme = document.getElementById('chauffeur_rythme');
+  if (rythme) rythme.disabled = value !== 'Chauffeur avec mon vehicule';
   var typeError = document.getElementById('type-mission-error');
   if (typeError) typeError.style.display = 'none';
 }
@@ -853,6 +872,11 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
   document.addEventListener('DOMContentLoaded', function() {
     var params = new URLSearchParams(window.location.search);
     var serviceOptions = {
+      'chauffeur-longue-distance': { value: 'Chauffeur avec mon vehicule', title: 'Préparons votre trajet longue distance' },
+      'chauffeur-professionnel': { value: 'Chauffeur avec mon vehicule', title: 'TGD Executive · Votre devis' },
+      'besoin-concession-recurrent': { value: 'Solutions entreprises', title: 'Organisons vos livraisons récurrentes' },
+      'convoyage-concession': { value: 'Livraison concession', title: 'Organisons la livraison à votre client' },
+      'transport-plateau': { value: 'Transport sur plateau', title: 'Préparons votre transport sur plateau' },
       'convoyage': { value: 'Convoyage automobile', title: 'Préparons votre transfert de véhicule' },
       'mise-en-main': { value: 'Mise en main & Livraison', title: 'Organisons votre livraison avec mise en main' },
       'solutions-entreprises': { value: 'Solutions entreprises', title: 'Parlons de vos besoins récurrents' },
@@ -862,6 +886,23 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
     if (serviceOption) {
       var serviceBtn = document.querySelector('.type-btn[data-value="' + serviceOption.value + '"]');
       if (serviceBtn) selectType(serviceBtn);
+      if (params.get('service') === 'chauffeur-professionnel') {
+        document.getElementById('chauffeur_besoin').value = 'Déplacement professionnel';
+        var rythme = params.get('rythme');
+        if (rythme === 'semaine' || rythme === 'mois') {
+          var formule = rythme === 'semaine' ? 'À la semaine' : 'Au mois';
+          document.getElementById('chauffeur_rythme').value = formule;
+          serviceOption.title = 'TGD Executive · ' + formule;
+          document.getElementById('chauffeur_etapes').placeholder = 'Jours souhaités, heures de départ et de retour, rendez-vous et temps d’attente';
+        }
+      }
+      var destinations = new Map([['paris-nice','Nice'],['paris-lyon','Lyon'],['paris-bordeaux','Bordeaux']]);
+      var city = destinations.get(params.get('trajet'));
+      if (city && params.get('service') === 'chauffeur-longue-distance') {
+        var dep = document.getElementById('adresse_depart'), dest = document.getElementById('adresse_destination');
+        if (!dep.value && !dest.value) { dep.value = 'Paris'; dest.value = city; }
+        serviceOption.title = 'Votre trajet Paris – ' + city + ' avec chauffeur';
+      }
       var intro = document.querySelector('.form-intro-title');
       if (intro) intro.textContent = serviceOption.title;
     }

@@ -2,6 +2,31 @@
   "version": 2,
   "redirects": [
     {
+      "source": "/chauffeur-suspension-permis.html",
+      "destination": "/chauffeur-suspension-permis",
+      "permanent": true
+    },
+    {
+      "source": "/chauffeur-dirigeant.html",
+      "destination": "/chauffeur-dirigeant",
+      "permanent": true
+    },
+    {
+      "source": "/chauffeur-paris-bordeaux.html",
+      "destination": "/chauffeur-paris-bordeaux",
+      "permanent": true
+    },
+    {
+      "source": "/chauffeur-paris-lyon.html",
+      "destination": "/chauffeur-paris-lyon",
+      "permanent": true
+    },
+    {
+      "source": "/chauffeur-paris-nice.html",
+      "destination": "/chauffeur-paris-nice",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -296,6 +321,26 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/chauffeur-suspension-permis",
+      "destination": "/chauffeur-suspension-permis.html"
+    },
+    {
+      "source": "/chauffeur-dirigeant",
+      "destination": "/chauffeur-dirigeant.html"
+    },
+    {
+      "source": "/chauffeur-paris-bordeaux",
+      "destination": "/chauffeur-paris-bordeaux.html"
+    },
+    {
+      "source": "/chauffeur-paris-lyon",
+      "destination": "/chauffeur-paris-lyon.html"
+    },
+    {
+      "source": "/chauffeur-paris-nice",
+      "destination": "/chauffeur-paris-nice.html"
+    },
     {
       "source": "/soumettre-une-mission",
       "destination": "/soumettre-une-mission.html"
