@@ -877,6 +877,7 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
       'besoin-concession-recurrent': { value: 'Solutions entreprises', title: 'Organisons vos livraisons récurrentes' },
       'convoyage-concession': { value: 'Livraison concession', title: 'Organisons la livraison à votre client' },
       'transport-plateau': { value: 'Transport sur plateau', title: 'Préparons votre transport sur plateau' },
+      'convoyage-electrique': { value: 'Convoyage automobile', title: 'Préparons le convoyage de votre véhicule électrique ou hybride rechargeable' },
       'convoyage': { value: 'Convoyage automobile', title: 'Préparons votre transfert de véhicule' },
       'mise-en-main': { value: 'Mise en main & Livraison', title: 'Organisons votre livraison avec mise en main' },
       'solutions-entreprises': { value: 'Solutions entreprises', title: 'Parlons de vos besoins récurrents' },
@@ -894,6 +895,22 @@ document.getElementById('form-contact').addEventListener('submit', function(e) {
           document.getElementById('chauffeur_rythme').value = formule;
           serviceOption.title = 'TGD Executive · ' + formule;
           document.getElementById('chauffeur_etapes').placeholder = 'Jours souhaités, heures de départ et de retour, rendez-vous et temps d’attente';
+        }
+      }
+      if (params.get('service') === 'convoyage-electrique') {
+        var note = document.getElementById('message');
+        if (note && !note.value) {
+          note.value = 'Convoyage électrique ou hybride rechargeable';
+          var initialNote = note.value;
+          var initialTitle = document.querySelector('.form-intro-title');
+          var originalTitle = initialTitle && initialTitle.textContent;
+          document.querySelectorAll('.type-btn').forEach(function(button) {
+            button.addEventListener('click', function() {
+              if (button.getAttribute('data-value') === serviceOption.value) return;
+              if (note.value === initialNote) note.value = '';
+              if (initialTitle && initialTitle.textContent === serviceOption.title) initialTitle.textContent = originalTitle;
+            });
+          });
         }
       }
       var destinations = new Map([['paris-nice','Nice'],['paris-lyon','Lyon'],['paris-bordeaux','Bordeaux']]);
