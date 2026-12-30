@@ -47,7 +47,9 @@ Le service Chauffeur TGD signifie qu'un chauffeur professionnel conduit la voitu
 
 Ce service se distingue du convoyage, où le véhicule est déplacé d'un point à un autre sans transporter le client, et d'un VTC, où le véhicule est fourni par le prestataire.
 
-En Île-de-France, la mise à disposition est proposée à 290 € HT / 348 € TTC jusqu’à 4 heures ou 490 € HT / 588 € TTC jusqu’à 8 heures. Conduite et attente sont comprises dans la durée réservée. Prolongation : 60 € HT / 72 € TTC par heure après accord du client et selon disponibilité. La prise en charge est incluse en Île-de-France. Hors Île-de-France, une participation de 50 % aux frais d’acheminement du chauffeur est précisée au devis avant confirmation. Carburant ou recharge, péages et stationnement du véhicule restent à la charge du client. La longue distance et les prestations sur plusieurs jours font l’objet d’un devis spécifique intégrant l’organisation du retour du chauffeur. La page publique /chauffeur fait référence pour les conditions à jour.
+- [Chauffeur pour conduire votre voiture](https://www.thegentlemandriver.fr/chauffeur) : le client voyage à bord. Les forfaits ponctuels et conditions en vigueur figurent sur cette page.
+- [TGD Executive](https://www.thegentlemandriver.fr/chauffeur-dirigeant) : chauffeur pour dirigeants dans leur véhicule personnel ou de fonction. Mise à disposition à la semaine ou au mois sur devis, selon le planning et les disponibilités.
+- [Suspension ou retrait de permis](https://www.thegentlemandriver.fr/chauffeur-suspension-permis) : le client reste passager. Vérifier les autorisations et la couverture du véhicule avant confirmation.
 
 ## Couverture géographique
 TGD intervient en France. Les missions européennes sont étudiées sur devis selon le trajet, la disponibilité, la réglementation, les documents et la faisabilité.
