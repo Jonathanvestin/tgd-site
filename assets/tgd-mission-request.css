@@ -1,0 +1,92 @@
+.mission-request-price {
+  margin: .75rem 0 .25rem;
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.mission-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem 1.25rem;
+  margin: 1.4rem 0 1rem;
+}
+
+.mission-starter-grid label {
+  display: grid;
+  min-width: 0;
+  gap: .3rem;
+  font-size: .86rem;
+}
+
+.mission-starter-grid :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .65rem .8rem;
+  border: 1px solid #85704b;
+  background: #191c1e;
+  color: var(--ivory);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 16px;
+}
+
+.mission-starter-grid :is(input, select):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#mission-starter .button {
+  margin-top: .75rem;
+}
+
+#mission-starter [data-mission-note] {
+  margin-bottom: .3rem;
+}
+
+#mission-starter [hidden],
+#form-mission [hidden] {
+  display: none;
+}
+
+#form-mission .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#form-mission .field,
+#form-mission input {
+  min-width: 0;
+}
+
+.mission-details {
+  padding: .8rem 1rem 1rem;
+  border: 1px solid #605442;
+}
+
+.mission-details legend {
+  padding-inline: .35rem;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.mission-return-leg {
+  border: 0;
+  padding: 0;
+}
+
+.mission-condition-note {
+  color: var(--ivory-muted);
+  font-size: .86rem;
+}
+
+@media (max-width: 650px) {
+  .mission-starter-grid,
+  #form-mission .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #mission-starter .button {
+    width: 100%;
+  }
+}
