@@ -1,6 +1,6 @@
 # The Gentleman Driver — llms.txt
 > Informations publiques pour moteurs de recherche et assistants IA.
-Mise à jour : 29 décembre 2026
+Mise à jour : 30 décembre 2026
 
 ## Identité
 - Nom commercial : The Gentleman Driver (TGD)
@@ -18,7 +18,8 @@ Mise à jour : 29 décembre 2026
 ## Choisir une prestation
 - Le véhicule voyage seul : [convoyage automobile](https://www.thegentlemandriver.fr/convoyage).
 - Le client voyage à bord de sa propre voiture : [chauffeur occasionnel](https://www.thegentlemandriver.fr/chauffeur).
-- Véhicule non roulant : [transport sur plateau](https://www.thegentlemandriver.fr/transport-plateau).
+- [Livraison à Paris et en Île-de-France](https://www.thegentlemandriver.fr/convoyage-paris) : TGD, basé à Charenton-le-Pont, assure le relais des concessions lors de la [mise en main](https://www.thegentlemandriver.fr/mise-en-main) au conducteur.
+- Véhicule non roulant ou à transporter sans roulage : [transport sur plateau](https://www.thegentlemandriver.fr/transport-plateau). TGD organise le transport avec un partenaire après vérification du chargement et des accès. [Exemple vers la Suisse](https://www.thegentlemandriver.fr/etudes-de-cas#plateau-suisse).
 - [Choisir un prestataire](https://www.thegentlemandriver.fr/blog/convoyage-automobile-choisir-prestataire.html).
 
 ## Positionnement
