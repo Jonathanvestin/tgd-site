@@ -185,6 +185,7 @@
 <link rel="stylesheet" href="/assets/tgd-site-polish.css">
 
 <link rel="stylesheet" href="/assets/tgd-home.css">
+<link rel="stylesheet" href="/assets/tgd-mission-request.css">
 </head>
 <body class="site-home home-v2">
 <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
@@ -205,49 +206,54 @@
   </div>
   <figure class="hero-visual"><img src="/assets/images/tgd-home-premium.webp" srcset="/assets/images/tgd-home-premium-640.webp 640w, /assets/images/tgd-home-premium.webp 1200w" sizes="(max-width:650px) 90vw, 43vw" alt="Véhicule photographié sur le terrain avec la signature The Gentleman Driver" width="1200" height="896" fetchpriority="high"><figcaption><strong>Depuis 2021</strong><span>Livraisons et restitutions au départ de l’Île-de-France et partout en France.</span></figcaption></figure>
  </div></section>
- <section class="section wrap" id="simulation">
-<p class="eyebrow">Prototype · tarifs à l’essai · aucun engagement</p>
-<h2>Estimez votre <em>livraison</em></h2>
-<p>Essai au départ de Paris. Les autres trajets restent accessibles sur devis.</p>
-<style>#simulation label{display:grid;gap:6px;margin:12px 0}#simulation select,#simulation input{min-width:0;width:100%;padding:12px;background:#191c1e;color:white;border:1px solid #85704b;font:inherit}#simulation output{display:block;color:#dbbb80;font-size:1.35rem;margin:20px 0}</style>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:0 20px">
-<label>Destination<select id="simcity"><option value="">Choisir une ville</option><option>Lille</option><option>Rennes</option><option>Nantes</option><option>Lyon</option><option>Strasbourg</option><option>Bordeaux</option><option>Toulouse</option><option>Montpellier</option><option>Marseille</option><option>Nice</option><option>Autre trajet</option></select></label>
-<label>Véhicule<input id="simmodel" placeholder="Marque et modèle" maxlength="80"></label>
-<label>Motorisation<select id="simenergy"><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option></select></label>
-<label>Prestation<select id="simservice"><option>Transfert entre sites</option><option>Livraison avec mise en main</option><option>Livraison et restitution</option><option>Transport sur plateau</option><option>Chauffeur</option></select></label>
-<label>Date souhaitée<input type="date" id="simdate"></label></div>
-<output aria-live="polite" id="simprice">Choisissez une destination.</output>
-<p id="simdetail"></p>
-<a class="button" href="#devis-rapide" id="simnext">Préparer ma demande</a>
-</section>
-<script>
-(()=>{
-const el=id=>document.getElementById(id);
-function budget(city,energy,service){
-const offers={"Lille":[289,319],"Rennes":[449,499],"Nantes":[489,539],"Lyon":[559,649],"Strasbourg":[569,629],"Bordeaux":[719,789],"Toulouse":[809,889],"Montpellier":[879,969],"Marseille":[899,989],"Nice":[1099,1249]};
-if(!Object.hasOwn(offers,city)||service>1||energy!==0)return 'Étude personnalisée sur devis';
-return offers[city].join(' à ')+' € TTC, frais de route estimés inclus';
-}
-const city=el('simcity'),energy=el('simenergy'),service=el('simservice');
-function refresh(){
-el('simprice').textContent=city.value?budget(city.value,energy.selectedIndex,service.selectedIndex):'Choisissez une destination.';
-el('simdetail').textContent=(service.selectedIndex===0?'Lavage et mise en main inclus, sans supplément. ':'')+'Estimation pour une citadine thermique. Péages et carburant ajustés au réel. Date, véhicule et disponibilité à confirmer.';
-}
-el('simulation').addEventListener('input',refresh);
-refresh();
-el('simnext').onclick=()=>{
-el('hp_depart').value=city.value==='Autre trajet'?'':'Paris';
-el('hp_destination').value=city.value==='Autre trajet'?'':city.value;
-const form=el('hp_depart').form;
-for(const field of [city,energy,service,el('simmodel'),el('simdate')]){
-let input=form.querySelector('[name="'+field.id+'"]');
-if(!input){input=document.createElement('input');input.type='hidden';input.name=field.id;form.appendChild(input)}
-input.value=field.value;
-}
-el('hp_depart').focus();
-};
-})();
-</script>
+ <section class="section wrap" id="simulation" aria-labelledby="titre-simulation">
+  <h2 id="titre-simulation">Préparez votre <em>devis</em></h2>
+  <p class="mission-request-price">Sur devis</p>
+  <p>Les frais applicables, notamment les péages, l’énergie et le positionnement, sont précisés dans le devis. Les frais de route sont ajustés au réel.</p>
+  <form id="mission-starter" action="/soumettre-une-mission?depuis=accueil#form-mission">
+    <div class="mission-starter-grid">
+      <label for="sim_depart">Ville ou adresse de départ
+        <input id="sim_depart" data-mission-field="adresse_depart" maxlength="160" placeholder="Ex. Charenton-le-Pont">
+      </label>
+      <label for="sim_arrivee">Ville ou adresse d’arrivée
+        <input id="sim_arrivee" data-mission-field="adresse_arrivee" maxlength="160" placeholder="Ex. Lyon">
+      </label>
+      <label for="sim_prestation">Prestation
+        <select id="sim_prestation" data-mission-field="type_prestation">
+          <option value="">Choisir</option>
+          <option value="Convoyage">Transfert entre sites</option>
+          <option value="Livraison">Livraison au conducteur</option>
+          <option>Livraison + restitution</option>
+          <option>Restitution</option>
+          <option value="Plateau">Transport sur plateau</option>
+          <option>Chauffeur avec le véhicule du client</option>
+          <option>Mise en main</option>
+        </select>
+      </label>
+      <label for="sim_vehicule">Marque et modèle
+        <input id="sim_vehicule" data-mission-field="vehicule" maxlength="80">
+      </label>
+      <label for="sim_energie">Énergie
+        <select id="sim_energie" data-mission-field="energie">
+          <option value="">Choisir</option>
+          <option>Thermique</option>
+          <option>Électrique</option>
+          <option>Hybride rechargeable</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label for="sim_date">Date souhaitée
+        <input id="sim_date" data-mission-field="date_souhaitee" type="date">
+      </label>
+    </div>
+    <p data-mission-note="delivery" hidden>Le lavage et la mise en main sont inclus dans la livraison au conducteur, sans supplément.</p>
+    <p data-mission-note="electric-delivery" hidden>Au moins 70 % de batterie à la remise, avec mise en situation à la borne.</p>
+    <button class="button" type="submit">Continuer vers le devis</button>
+    <p id="mission-starter-status" role="status" hidden></p>
+    <a id="mission-starter-fallback" class="text-link" href="/soumettre-une-mission#form-mission" hidden>Ouvrir le formulaire détaillé</a>
+    <noscript><p>Les informations peuvent être renseignées directement dans le formulaire détaillé.</p></noscript>
+  </form>
+ </section>
 <section class="quote-band" id="devis-rapide" aria-labelledby="titre-devis"><div class="wrap"><div class="quote-heading"><h2 id="titre-devis">Quel trajet préparez-vous ?</h2><p>Deux villes et un contact : nous étudions votre demande. Devis gratuit, sans engagement.</p></div><form class="tgd-form hero-quote" id="form-hero" action="https://formspree.io/f/xwpbaozv" method="POST" novalidate>
         <input type="hidden" name="_subject" value="TGD — Demande mini-formulaire homepage">
         <input type="hidden" name="source_formulaire" value="mini_homepage">
@@ -468,6 +474,7 @@ el('hp_depart').focus();
   });
 })();
 </script>
+<script src="/assets/tgd-mission-request.js"></script>
 <script src="/assets/tgd-mobile-shell.js"></script>
 </body>
 </html>

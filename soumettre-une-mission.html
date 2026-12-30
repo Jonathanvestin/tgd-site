@@ -28,7 +28,8 @@
   </style>
 
 <link rel="stylesheet" href="/assets/tgd-site-polish.css">
-<link rel="stylesheet" href="/assets/tgd-home.css"><link rel="stylesheet" href="/assets/tgd-pro-pages.css"><link rel="stylesheet" href="/assets/tgd-contact.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Soumettre une mission — The Gentleman Driver", "url": "https://www.thegentlemandriver.fr/soumettre-une-mission", "about": {"@id": "https://www.thegentlemandriver.fr/#business"}}</script></head>
+<link rel="stylesheet" href="/assets/tgd-home.css"><link rel="stylesheet" href="/assets/tgd-pro-pages.css"><link rel="stylesheet" href="/assets/tgd-contact.css">
+<link rel="stylesheet" href="/assets/tgd-mission-request.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Soumettre une mission — The Gentleman Driver", "url": "https://www.thegentlemandriver.fr/soumettre-une-mission", "about": {"@id": "https://www.thegentlemandriver.fr/#business"}}</script></head>
 <body class="home-v2 contact-v2 mission-v2">
   <a class="skip-link" href="#contenu-principal">Aller au contenu</a><nav aria-label="Navigation principale">
  <a class="nav-logo" href="/" aria-label="The Gentleman Driver — accueil"><img src="/assets/images/logo-the-gentleman-driver.png" alt="The Gentleman Driver" width="800" height="213"></a>
@@ -50,21 +51,82 @@
       <form class="form-card" id="form-mission" action="https://formspree.io/f/xwpbaozv" method="POST">
         <input type="hidden" name="_subject" value="TGD — Nouvelle demande de mission">
         <input type="hidden" name="source_formulaire" value="soumettre-une-mission">
-        <p class="mission-form-note">Les champs marqués * sont obligatoires. Votre demande sera étudiée avant confirmation de la mission.</p><div class="grid">
+        <p class="mission-form-note">Les champs marqués * sont obligatoires. Votre demande sera étudiée avant confirmation de la mission.</p>
+        <p id="mission-prefill" class="mission-form-note" role="status" hidden>Les renseignements saisis sur l’accueil sont repris ci-dessous. Vous pouvez les modifier avant l’envoi.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="prestation">Type de prestation *</label>
+            <select id="prestation" name="type_prestation" data-mission-prefill required>
+              <option value="">Choisir</option>
+              <option value="Convoyage">Convoyage / transfert entre sites</option>
+              <option value="Livraison">Livraison au conducteur</option>
+              <option>Restitution</option>
+              <option>Livraison + restitution</option>
+              <option value="Plateau">Transport sur plateau</option>
+              <option>Chauffeur avec le véhicule du client</option>
+              <option>Mise en main</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="profil">Vous êtes *</label>
+            <select id="profil" name="vous_etes" required>
+              <option value="">Choisir</option>
+              <option>Particulier</option>
+              <option>Concession / distributeur</option>
+              <option>Entreprise / gestionnaire de flotte</option>
+              <option>Autre professionnel</option>
+            </select>
+          </div>
+          <div class="field"><label for="depart">Ville ou adresse de départ *</label><input id="depart" name="adresse_depart" data-mission-prefill autocomplete="street-address" maxlength="160" required></div>
+          <div class="field"><label for="arrivee">Ville ou adresse d’arrivée *</label><input id="arrivee" name="adresse_arrivee" data-mission-prefill maxlength="160" required></div>
+          <div class="field"><label for="date">Date souhaitée *</label><input id="date" name="date_souhaitee" data-mission-prefill type="date" required></div>
+          <div class="field"><label for="souplesse">Souplesse sur la date *</label><select id="souplesse" name="souplesse_date" required><option value="">Choisir</option><option>Oui</option><option>Non</option></select></div>
+          <div class="field"><label for="vehicule">Marque et modèle *</label><input id="vehicule" name="vehicule" data-mission-prefill maxlength="80" required></div>
+          <div class="field"><label for="immatriculation">Immatriculation</label><input id="immatriculation" name="immatriculation"></div>
+          <div class="field"><label for="energie">Énergie *</label><select id="energie" name="energie" data-mission-prefill required><option value="">Choisir</option><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option><option>Autre</option></select></div>
+          <div class="field"><label for="roulant">Véhicule roulant *</label><select id="roulant" name="vehicule_roulant" required><option value="">Choisir</option><option>Oui</option><option>Non</option></select></div>
+          <p class="field full mission-condition-note" data-mission-note="delivery" hidden>Le lavage et la mise en main sont inclus dans la livraison au conducteur, sans supplément.</p>
+          <p class="field full mission-condition-note" data-mission-note="electric-delivery" hidden>Au moins 70 % de batterie à la remise, avec mise en situation à la borne. Les frais de recharge applicables sont précisés au devis.</p>
+          <fieldset class="field full mission-details" data-mission-section="electric" hidden disabled>
+            <legend>Recharge du véhicule</legend>
+            <div class="grid">
+              <div class="field"><label for="batterie">Batterie au départ, si connue (%)</label><input id="batterie" name="batterie_depart_pct" type="number" min="0" max="100" step="1"></div>
+              <div class="field"><label for="borne">Borne disponible à la livraison</label><select id="borne" name="borne_livraison"><option value="">À préciser</option><option>Oui</option><option>Non</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="field full mission-details" data-mission-section="return" hidden disabled>
+            <legend>Restitution</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="meme-concession">Restitution à la concession d’origine</label>
+                <select id="meme-concession" name="restitution_meme_concession"><option value="">À préciser</option><option>Oui</option><option>Non</option></select>
+              </div>
+              <fieldset class="field full mission-return-leg" data-mission-section="return-leg" hidden disabled>
+                <div class="grid">
+                  <div class="field"><label for="vehicule-repris">Marque et modèle du véhicule repris</label><input id="vehicule-repris" name="restitution_vehicule" maxlength="80"></div>
+                  <div class="field"><label for="adresse-retour">Ville ou adresse de restitution</label><input id="adresse-retour" name="restitution_adresse" maxlength="160"></div>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+          <fieldset class="field full mission-details" data-mission-section="flatbed" hidden disabled>
+            <legend>Transport sur plateau</legend>
+            <div class="field"><label for="plateau-acces">État du véhicule et accès pour le chargement</label><textarea id="plateau-acces" name="plateau_acces" placeholder="Ex. véhicule au sous-sol, roues bloquées, besoin d’un treuil"></textarea></div>
+          </fieldset>
+          <fieldset class="field full mission-details" data-mission-section="driver" hidden disabled>
+            <legend>Chauffeur avec votre véhicule</legend>
+            <div class="grid">
+              <div class="field"><label for="chauffeur-duree">Durée souhaitée</label><input id="chauffeur-duree" name="chauffeur_duree" placeholder="Ex. une journée"></div>
+              <div class="field"><label for="chauffeur-passagers">Nombre de passagers</label><input id="chauffeur-passagers" name="chauffeur_passagers" type="number" min="0" step="1"></div>
+              <div class="field"><label for="chauffeur-retour">Type de trajet</label><select id="chauffeur-retour" name="chauffeur_aller_retour"><option value="">À préciser</option><option>Aller simple</option><option>Aller-retour</option></select></div>
+              <div class="field full"><label for="chauffeur-etapes">Étapes et horaires à respecter</label><textarea id="chauffeur-etapes" name="chauffeur_etapes"></textarea></div>
+            </div>
+          </fieldset>
           <div class="field"><label for="nom">Nom / prénom *</label><input id="nom" name="nom" autocomplete="name" required></div>
           <div class="field"><label for="societe">Société</label><input id="societe" name="societe" autocomplete="organization"></div>
           <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required></div>
           <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="prestation">Type de prestation *</label><select id="prestation" name="type_prestation" required><option value="">Choisir</option><option>Convoyage</option><option>Livraison</option><option>Restitution</option><option>Livraison + restitution</option><option>Plateau</option><option>Chauffeur avec le véhicule du client</option><option>Mise en main</option></select></div>
-          <div class="field"><label for="date">Date souhaitée *</label><input id="date" name="date_souhaitee" type="date" required></div>
-          <div class="field"><label for="depart">Adresse de départ *</label><input id="depart" name="adresse_depart" autocomplete="street-address" required></div>
-          <div class="field"><label for="arrivee">Adresse d’arrivée *</label><input id="arrivee" name="adresse_arrivee" required></div>
-          <div class="field"><label for="souplesse">Souplesse sur la date *</label><select id="souplesse" name="souplesse_date" required><option>Oui</option><option>Non</option></select></div>
-          <div class="field"><label for="vehicule">Marque / modèle *</label><input id="vehicule" name="vehicule" required></div>
-          <div class="field"><label for="immatriculation">Immatriculation</label><input id="immatriculation" name="immatriculation"></div>
-          <div class="field"><label for="energie">Énergie *</label><select id="energie" name="energie" required><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option><option>Autre</option></select></div>
-          <div class="field"><label for="roulant">Véhicule roulant *</label><select id="roulant" name="vehicule_roulant" required><option>Oui</option><option>Non</option></select></div>
-          <div class="field full"><label for="commentaire">Informations complémentaires</label><textarea id="commentaire" name="commentaire" placeholder="Contraintes horaires, accès, état du véhicule, remise au destinataire…"></textarea></div>
+          <div class="field full"><label for="commentaire">Informations complémentaires</label><noscript><p>Indiquez ici les précisions utiles pour la recharge, la restitution, le plateau ou le chauffeur.</p></noscript><textarea id="commentaire" name="commentaire" placeholder="Contraintes horaires, accès, état du véhicule, remise au destinataire…"></textarea></div>
           <div class="field full"><label class="consent"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte que les informations saisies soient utilisées par The Gentleman Driver pour étudier et répondre à ma demande. <a href="/mentions-legales#donnees-personnelles">En savoir plus sur l’utilisation des données</a>.</span></label></div>
           <div class="field full"><button type="submit">Envoyer la mission</button><div class="status" aria-live="polite"></div></div>
         </div>
@@ -84,9 +146,7 @@
   <span class="footer-legal-mini">SIRET 985 178 466 00019 · RCS Créteil · <a href="tel:+33763695257">07 63 69 52 57</a></span>
 </footer>
 
-  <script>
-    document.querySelector('form').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,s=f.querySelector('.status'),b=f.querySelector('button');b.disabled=true;s.textContent='Envoi en cours…';try{var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error();s.textContent='Merci, votre mission a bien été transmise.';document.dispatchEvent(new CustomEvent('tgd:form-success',{detail:{formId:f.id}}));f.reset()}catch(err){s.textContent='Une erreur est survenue. Vous pouvez nous appeler au 07 63 69 52 57.'}finally{b.disabled=false}});
-  </script>
+<script src="/assets/tgd-mission-request.js"></script>
 <script src="/assets/tgd-mobile-shell.js"></script>
 </body>
 </html>
