@@ -210,6 +210,11 @@
       "permanent": true
     },
     {
+      "source": "/convoyage-aix-en-provence.html",
+      "destination": "/convoyage-aix-en-provence",
+      "permanent": true
+    },
+    {
       "source": "/convoyage-montpellier.html",
       "destination": "/convoyage-montpellier",
       "permanent": true
@@ -444,6 +449,10 @@
     {
       "source": "/convoyage-marseille",
       "destination": "/convoyage-marseille.html"
+    },
+    {
+      "source": "/convoyage-aix-en-provence",
+      "destination": "/convoyage-aix-en-provence.html"
     },
     {
       "source": "/convoyage-montpellier",
