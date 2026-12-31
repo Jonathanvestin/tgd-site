@@ -56,7 +56,7 @@ Ce service se distingue du convoyage, où le véhicule est déplacé d'un point 
 ## Couverture géographique
 TGD intervient en France. Les missions européennes sont étudiées sur devis selon le trajet, la disponibilité, la réglementation, les documents et la faisabilité.
 
-Pages locales principales : Paris, Lyon, Marseille, Bordeaux, Lille, Nice, Toulouse, Nantes, Strasbourg et Montpellier.
+Pages locales principales : Paris, Lyon, Marseille, Aix-en-Provence, Bordeaux, Lille, Nice, Toulouse, Nantes, Strasbourg et Montpellier.
 
 ## Assurance et immatriculation
 TGD dispose d’une assurance automobile professionnelle liée à son activité ainsi que d’une RC Pro. Les conditions, garanties et éventuelles exclusions applicables sont vérifiées selon le véhicule et la mission.
@@ -135,8 +135,9 @@ Oui. La faisabilité d'une mission électrique est étudiée selon le modèle, l
 - [Convoyage premium / luxe](https://www.thegentlemandriver.fr/convoyage-luxe)
 - [Convoyage Paris](https://www.thegentlemandriver.fr/convoyage-paris)
 - [Convoyage Lyon](https://www.thegentlemandriver.fr/convoyage-lyon) — livraison de voitures de fonction, mise en main et reprise sur devis dans la métropole lyonnaise.
-- [Convoyage Marseille](https://www.thegentlemandriver.fr/convoyage-marseille)
-- [Convoyage Bordeaux](https://www.thegentlemandriver.fr/convoyage-bordeaux)
+- [Convoyage Marseille](https://www.thegentlemandriver.fr/convoyage-marseille) — remise au client et relais de la concession à Marseille et Cassis.
+- [Convoyage Aix-en-Provence](https://www.thegentlemandriver.fr/convoyage-aix-en-provence) — livraison de voitures de fonction aux Milles, accompagnement électrique et reprise sur devis.
+- [Convoyage Bordeaux](https://www.thegentlemandriver.fr/convoyage-bordeaux) — achat à distance en Gironde et mise en main à domicile.
 - [Convoyage Lille](https://www.thegentlemandriver.fr/convoyage-lille)
 - [Convoyage à Nice, Cannes et Antibes](https://www.thegentlemandriver.fr/convoyage-nice) — relais des concessions auprès du destinataire, remise en résidence et retour de séjour sur devis.
 - [Convoyage Toulouse](https://www.thegentlemandriver.fr/convoyage-toulouse)
