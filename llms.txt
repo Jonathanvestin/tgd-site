@@ -138,10 +138,10 @@ Oui. La faisabilité d'une mission électrique est étudiée selon le modèle, l
 - [Convoyage Marseille](https://www.thegentlemandriver.fr/convoyage-marseille) — remise au client et relais de la concession à Marseille et Cassis.
 - [Convoyage Aix-en-Provence](https://www.thegentlemandriver.fr/convoyage-aix-en-provence) — livraison de voitures de fonction aux Milles, accompagnement électrique et reprise sur devis.
 - [Convoyage Bordeaux](https://www.thegentlemandriver.fr/convoyage-bordeaux) — achat à distance en Gironde et mise en main à domicile.
-- [Convoyage Lille](https://www.thegentlemandriver.fr/convoyage-lille)
+- [Convoyage Lille](https://www.thegentlemandriver.fr/convoyage-lille) — Transfert entre concessions.
 - [Convoyage à Nice, Cannes et Antibes](https://www.thegentlemandriver.fr/convoyage-nice) — relais des concessions auprès du destinataire, remise en résidence et retour de séjour sur devis.
-- [Convoyage Toulouse](https://www.thegentlemandriver.fr/convoyage-toulouse)
-- [Convoyage Nantes](https://www.thegentlemandriver.fr/convoyage-nantes)
+- [Convoyage Toulouse](https://www.thegentlemandriver.fr/convoyage-toulouse) — Livraison de voiture électrique.
+- [Convoyage Nantes](https://www.thegentlemandriver.fr/convoyage-nantes) — Livraison et reprise.
 - [Convoyage Strasbourg](https://www.thegentlemandriver.fr/convoyage-strasbourg)
 - [Convoyage Montpellier](https://www.thegentlemandriver.fr/convoyage-montpellier)
 
