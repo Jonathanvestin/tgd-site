@@ -150,6 +150,9 @@ Oui. La faisabilité d'une mission électrique est étudiée selon le modèle, l
 - /convoyage-premium redirige vers /convoyage-luxe.
 - /convoyage-longue-distance redirige vers /convoyage.
 - /chauffeur-longue-distance présente le service de chauffeur longue distance avec le véhicule du client.
+- [Chauffeur Paris–Nice](https://www.thegentlemandriver.fr/chauffeur-paris-nice) — famille, places à bord et pauses jusqu’à la Côte d’Azur.
+- [Chauffeur Paris–Lyon](https://www.thegentlemandriver.fr/chauffeur-paris-lyon) — rendez-vous professionnels, attente et desserte de plusieurs sites.
+- [Chauffeur Paris–Bordeaux](https://www.thegentlemandriver.fr/chauffeur-paris-bordeaux) — résidence secondaire et choix du retour avec ou sans passager.
 - /livraison-0km redirige vers /transport-plateau.
 
 ## Autorisation d'utilisation
