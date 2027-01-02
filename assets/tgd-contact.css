@@ -7,3 +7,37 @@
 .contact-v2 .form-error-summary{padding:14px 18px;border-left:3px solid #ee9c91;background:#382322;color:#ffcfca;margin:18px 0;font-size:.86rem}
 .contact-v2 .form-error-summary[hidden]{display:none}
 .contact-v2 #type-mission-error{color:#ffbcb6!important;font-size:.82rem!important}
+
+
+/* Devis en une page */
+body.contact-v2 .form-section{padding-top:32px}
+body.contact-v2 .form-side{min-width:0}
+body.contact-v2 .form-intro-title{font:400 clamp(2rem,4vw,2.7rem)/1.07 "Cormorant Garamond",serif;color:#f5f0e8;margin:0 0 10px}
+#quote-help,.quote-direct,.quote-detail,.quote-extra summary{font-size:.87rem;line-height:1.55}
+#quote-help{color:#e2dcd2;margin-bottom:20px}
+.quote-direct,.quote-detail{display:block;text-align:center;margin-top:16px}
+.quote-direct a,.quote-detail,.quote-extra summary,#form-error-band a{color:#dfc28b}
+.quote-extra{border-block:1px solid #665638}
+.quote-extra summary{padding:14px 0;cursor:pointer}
+#form-contact .f-group,#form-contact .f-row{min-width:0}
+#form-contact .f-row{margin:0;gap:0 12px}
+#form-contact .f-group{margin:0 0 11px}
+#form-contact .f-label{display:block;margin:0 0 6px}
+#form-contact input:not([type=checkbox]),#form-contact select,#form-contact textarea{min-width:0;width:100%;font-size:16px}
+#form-contact [aria-invalid=true]{outline:2px solid #ed9784}
+#form-contact .privacy-note,#form-mission .consent{display:flex;align-items:flex-start;gap:12px;padding:14px 0;margin:0;font:400 .83rem/1.5 Montserrat,sans-serif;color:#e3ded5;cursor:pointer}
+#form-contact .privacy-note input,#form-mission .consent input{appearance:auto!important;display:block!important;position:static!important;flex:0 0 24px;width:24px!important;height:24px!important;min-height:24px;margin:0;padding:0;accent-color:#c9a96e;cursor:pointer}
+#form-contact .btn-submit{width:100%;min-height:52px;padding:14px;letter-spacing:.07em}
+#form-contact .contact-field-error,#form-error-band{color:#ffbcb6;margin:0 0 12px}
+#form-contact,#form-mission,.contact-v2 input,.contact-v2 select{scroll-margin-block:110px}
+body.mission-v2 .hero{padding:38px 5vw 25px}
+body.mission-v2 .hero h1{font-size:clamp(2rem,5vw,3.8rem)}
+@media(max-width:650px){
+ body.contact-v2 .form-section{padding:12px 12px 35px}
+ body.contact-v2 .form-side{padding:20px 15px}
+ body.contact-v2 .form-side .eyebrow{font-size:.65rem;letter-spacing:.13em;margin:0 0 10px}
+ body.contact-v2 .form-intro-title{font-size:1.95rem}
+ #form-contact .f-row{grid-template-columns:1fr}
+ #form-contact .f-label{font-size:.75rem;letter-spacing:.055em}
+ body.mission-v2 .hero{padding:24px 5vw 20px}
+}
