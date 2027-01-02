@@ -133,7 +133,7 @@ Oui. La faisabilité d'une mission électrique est étudiée selon le modèle, l
 - [Convoyage concessions](https://www.thegentlemandriver.fr/convoyage-concession)
 - [Convoyage véhicules électriques](https://www.thegentlemandriver.fr/convoyage-electrique)
 - [Convoyage premium / luxe](https://www.thegentlemandriver.fr/convoyage-luxe)
-- [Convoyage Paris](https://www.thegentlemandriver.fr/convoyage-paris)
+- [Convoyage Paris](https://www.thegentlemandriver.fr/convoyage-paris) — livraison depuis l’Île-de-France et mission Paris – Ajaccio.
 - [Convoyage Lyon](https://www.thegentlemandriver.fr/convoyage-lyon) — livraison de voitures de fonction, mise en main et reprise sur devis dans la métropole lyonnaise.
 - [Convoyage Marseille](https://www.thegentlemandriver.fr/convoyage-marseille) — remise au client et relais de la concession à Marseille et Cassis.
 - [Convoyage Aix-en-Provence](https://www.thegentlemandriver.fr/convoyage-aix-en-provence) — livraison de voitures de fonction aux Milles, accompagnement électrique et reprise sur devis.
@@ -142,8 +142,8 @@ Oui. La faisabilité d'une mission électrique est étudiée selon le modèle, l
 - [Convoyage à Nice, Cannes et Antibes](https://www.thegentlemandriver.fr/convoyage-nice) — relais des concessions auprès du destinataire, remise en résidence et retour de séjour sur devis.
 - [Convoyage Toulouse](https://www.thegentlemandriver.fr/convoyage-toulouse) — Livraison de voiture électrique.
 - [Convoyage Nantes](https://www.thegentlemandriver.fr/convoyage-nantes) — Livraison et reprise.
-- [Convoyage Strasbourg](https://www.thegentlemandriver.fr/convoyage-strasbourg)
-- [Convoyage Montpellier](https://www.thegentlemandriver.fr/convoyage-montpellier)
+- [Convoyage Strasbourg](https://www.thegentlemandriver.fr/convoyage-strasbourg) — retrait en Allemagne et remise en France.
+- [Convoyage Montpellier](https://www.thegentlemandriver.fr/convoyage-montpellier) — livraison à domicile et préparation de la mise en main.
 
 ## Canonicalisation
 - /entreprises redirige vers /solutions-professionnelles.
