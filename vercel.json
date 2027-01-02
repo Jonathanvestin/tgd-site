@@ -2,6 +2,36 @@
   "version": 2,
   "redirects": [
     {
+      "source": "/politique-de-confidentialite",
+      "destination": "https://www.thegentlemandriver.fr/mentions-legales#donnees-personnelles",
+      "permanent": true
+    },
+    {
+      "source": "/politique-de-confidentialite/",
+      "destination": "https://www.thegentlemandriver.fr/mentions-legales#donnees-personnelles",
+      "permanent": true
+    },
+    {
+      "source": "/cgv",
+      "destination": "https://www.thegentlemandriver.fr/mentions-legales#cgv",
+      "permanent": true
+    },
+    {
+      "source": "/cgv/",
+      "destination": "https://www.thegentlemandriver.fr/mentions-legales#cgv",
+      "permanent": true
+    },
+    {
+      "source": "/convoyage-europe-premium",
+      "destination": "https://www.thegentlemandriver.fr/convoyage",
+      "permanent": true
+    },
+    {
+      "source": "/convoyage-europe-premium/",
+      "destination": "https://www.thegentlemandriver.fr/convoyage",
+      "permanent": true
+    },
+    {
       "source": "/chauffeur-suspension-permis.html",
       "destination": "/chauffeur-suspension-permis",
       "permanent": true
