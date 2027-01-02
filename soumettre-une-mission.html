@@ -38,10 +38,8 @@
 <div class="mobile-menu" id="tgd-mobile-menu"></div><main id="contenu-principal"><header class="hero">
     <div class="container">
       <p class="eyebrow">Soumettre une mission</p>
-      <h1>Votre mission.<br><em>Les éléments pour la préparer.</em></h1>
-      <p>Départ, arrivée, véhicule, date et besoin : transmettez-nous les éléments essentiels pour étudier votre mission de convoyage, livraison, restitution, plateau, chauffeur ou mise en main.</p>
-      <p class="response-note">Réponse rapide · 7j/7 de 7h à 22h · selon disponibilité</p>
-      <div class="trust" aria-label="Repères de service"><div>Interlocuteur identifié</div><div>Mission étudiée avant confirmation</div><div>France · Europe sur devis</div><div>Suivi selon la prestation</div></div>
+      <h1>Votre mission <em>en détail.</em></h1>
+      <p>Pour une première estimation, <a href="/contact" style="color:#dfc28b">demandez un devis rapide →</a></p>
     </div>
   </header>
 
@@ -50,23 +48,25 @@
       <form class="form-card" id="form-mission" action="https://formspree.io/f/xwpbaozv" method="POST">
         <input type="hidden" name="_subject" value="TGD — Nouvelle demande de mission">
         <input type="hidden" name="source_formulaire" value="soumettre-une-mission">
-        <p class="mission-form-note">Les champs marqués * sont obligatoires. Votre demande sera étudiée avant confirmation de la mission.</p><div class="grid">
+        <p class="mission-form-note">Champs obligatoires marqués *. Un téléphone ou un e-mail suffit pour vous répondre.</p><div class="grid">
           <div class="field"><label for="nom">Nom / prénom *</label><input id="nom" name="nom" autocomplete="name" required></div>
-          <div class="field"><label for="societe">Société</label><input id="societe" name="societe" autocomplete="organization"></div>
-          <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
           <div class="field"><label for="prestation">Type de prestation *</label><select id="prestation" name="type_prestation" required><option value="">Choisir</option><option>Convoyage</option><option>Livraison</option><option>Restitution</option><option>Livraison + restitution</option><option>Plateau</option><option>Chauffeur avec le véhicule du client</option><option>Mise en main</option></select></div>
-          <div class="field"><label for="date">Date souhaitée *</label><input id="date" name="date_souhaitee" type="date" required></div>
           <div class="field"><label for="depart">Adresse de départ *</label><input id="depart" name="adresse_depart" autocomplete="street-address" required></div>
           <div class="field"><label for="arrivee">Adresse d’arrivée *</label><input id="arrivee" name="adresse_arrivee" required></div>
-          <div class="field"><label for="souplesse">Souplesse sur la date *</label><select id="souplesse" name="souplesse_date" required><option>Oui</option><option>Non</option></select></div>
-          <div class="field"><label for="vehicule">Marque / modèle *</label><input id="vehicule" name="vehicule" required></div>
+          <div class="field"><label for="date">Date souhaitée</label><input id="date" name="date_souhaitee" type="date"></div>
+          <details class="field full quote-extra"><summary>Véhicule, société et consignes (facultatif)</summary><div class="grid">
+          <div class="field"><label for="societe">Société</label><input id="societe" name="societe" autocomplete="organization"></div>
+          <div class="field"><label for="souplesse">Souplesse sur la date</label><select id="souplesse" name="souplesse_date"><option value="">À préciser</option><option>Oui</option><option>Non</option></select></div>
+          <div class="field"><label for="vehicule">Marque / modèle</label><input id="vehicule" name="vehicule"></div>
           <div class="field"><label for="immatriculation">Immatriculation</label><input id="immatriculation" name="immatriculation"></div>
-          <div class="field"><label for="energie">Énergie *</label><select id="energie" name="energie" required><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option><option>Autre</option></select></div>
-          <div class="field"><label for="roulant">Véhicule roulant *</label><select id="roulant" name="vehicule_roulant" required><option>Oui</option><option>Non</option></select></div>
+          <div class="field"><label for="energie">Énergie</label><select id="energie" name="energie"><option value="">À préciser</option><option>Thermique</option><option>Électrique</option><option>Hybride rechargeable</option><option>Autre</option></select></div>
+          <div class="field"><label for="roulant">Véhicule roulant</label><select id="roulant" name="vehicule_roulant"><option value="">À préciser</option><option>Oui</option><option>Non</option></select></div>
           <div class="field full"><label for="commentaire">Informations complémentaires</label><textarea id="commentaire" name="commentaire" placeholder="Contraintes horaires, accès, état du véhicule, remise au destinataire…"></textarea></div>
-          <div class="field full"><label class="consent"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte que les informations saisies soient utilisées par The Gentleman Driver pour étudier et répondre à ma demande. <a href="/mentions-legales#donnees-personnelles">En savoir plus sur l’utilisation des données</a>.</span></label></div>
-          <div class="field full"><button type="submit">Envoyer la mission</button><div class="status" aria-live="polite"></div></div>
+          </div></details>
+          <div class="field full"><label class="consent"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte que les informations saisies soient utilisées par The Gentleman Driver pour étudier et répondre à ma demande. <a href="/mentions-legales#donnees-personnelles" target="_blank" rel="noopener">En savoir plus sur l’utilisation des données</a>.</span></label></div>
+          <div class="field full"><button type="submit">Envoyer ma demande</button><div class="status" aria-live="polite"></div></div>
         </div>
       </form>
       <div class="after-form"><span>Besoin urgent ? <a href="tel:+33763695257">07 63 69 52 57</a></span><span><a href="/convoyage">Convoyage</a> · <a href="/chauffeur">Chauffeur</a> · <a href="/solutions-professionnelles">Entreprises</a></span></div>
@@ -85,7 +85,19 @@
 </footer>
 
   <script>
-    document.querySelector('form').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,s=f.querySelector('.status'),b=f.querySelector('button');b.disabled=true;s.textContent='Envoi en cours…';try{var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error();s.textContent='Merci, votre mission a bien été transmise.';document.dispatchEvent(new CustomEvent('tgd:form-success',{detail:{formId:f.id}}));f.reset()}catch(err){s.textContent='Une erreur est survenue. Vous pouvez nous appeler au 07 63 69 52 57.'}finally{b.disabled=false}});
+    const phone=document.getElementById('telephone'), mail=document.getElementById('email');
+    function checkContact(){
+      const number=phone.value.trim();
+      phone.setCustomValidity(!number&&!mail.value.trim()?'Indiquez un téléphone ou un e-mail.':number&&(!/^\+?[0-9 ().–-]+$/.test(number)||!/^\d{10,15}$/.test(number.replace(/\D/g,'')))?'Vérifiez votre numéro de téléphone.':'');
+    }
+    const mission=document.getElementById('form-mission');
+    mission.addEventListener('input',checkContact);
+    mission.addEventListener('reset',()=>phone.setCustomValidity(''));
+    mission.addEventListener('submit',function(e){
+      checkContact();
+      if(!mission.reportValidity()){e.preventDefault();e.stopImmediatePropagation()}
+    },true);
+    document.querySelector('form').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,s=f.querySelector('.status'),b=f.querySelector('button');b.disabled=true;s.textContent='Envoi en cours…';try{var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error();s.textContent='Merci, votre mission a bien été transmise.';document.dispatchEvent(new CustomEvent('tgd:form-success',{detail:{formId:f.id}}));f.reset()}catch(err){document.dispatchEvent(new CustomEvent('tgd:form-error',{detail:{formId:f.id}}));s.textContent='Une erreur est survenue. Vous pouvez nous appeler au 07 63 69 52 57.'}finally{b.disabled=false}});
   </script>
 <script src="/assets/tgd-mobile-shell.js"></script>
 </body>
